@@ -1,0 +1,83 @@
+{
+  "type": "preset-single",
+  "data": {
+    "channel": 0,
+    "version": 1,
+    "name": "Clean Flutter Fixture",
+    "gate": {
+      "fx_type": 0,
+      "enabled": true,
+      "threshold": 35,
+      "decay": 42
+    },
+    "efx": {
+      "fx_type": 5,
+      "enabled": true,
+      "gain": 50,
+      "tone": 48,
+      "level": 52
+    },
+    "amp": {
+      "fx_type": 0,
+      "enabled": true,
+      "gain": 45,
+      "bass": 50,
+      "middle": 50,
+      "treble": 52,
+      "master": 60
+    },
+    "cab": {
+      "fx_type": 0,
+      "enabled": true,
+      "level": 70
+    },
+    "mod": {
+      "fx_type": 0,
+      "enabled": false,
+      "rate": 40,
+      "depth": 35
+    },
+    "delay": {
+      "fx_type": 0,
+      "enabled": false,
+      "time": 38,
+      "repeat": 28,
+      "level": 25
+    },
+    "reverb": {
+      "fx_type": 0,
+      "enabled": true,
+      "decay": 45,
+      "level": 30
+    },
+    "inactiveEffects": {
+      "efx": [
+        {
+          "fx_type": 0,
+          "gain": 50,
+          "tone": 50,
+          "level": 50
+        }
+      ],
+      "delay": [
+        {
+          "fx_type": 1,
+          "time": 45,
+          "repeat": 25,
+          "level": 30
+        }
+      ]
+    }
+  },
+  "source": "Tests/MightierStorageTests/MightierStorageTests.swift#missingProductIDFallsBackToMightyPlugAir",
+  "expected": {
+    "loadableJson": true,
+    "parserOutcome": "accept",
+    "fallbackProductID": "mighty_plug_air",
+    "missingOptionalFields": [
+      "product_id",
+      "category",
+      "uuid"
+    ]
+  }
+}

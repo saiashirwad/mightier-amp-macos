@@ -1,0 +1,37 @@
+{
+  "type": "preset-multiple",
+  "data": [
+    {
+      "channel": 0,
+      "product_id": "mighty_plug_air",
+      "version": 1,
+      "name": "Clean Flutter Fixture",
+      "uuid": "22222222-2222-4222-8222-222222222222",
+      "category": "Factory",
+      "gate": { "fx_type": 0, "enabled": true, "threshold": 35, "decay": 42 },
+      "efx": { "fx_type": 5, "enabled": true, "gain": 50, "tone": 48, "level": 52 },
+      "amp": { "fx_type": 0, "enabled": true, "gain": 45, "bass": 50, "middle": 50, "treble": 52, "master": 60 },
+      "cab": { "fx_type": 0, "enabled": true, "level": 70 },
+      "mod": { "fx_type": 0, "enabled": false, "rate": 40, "depth": 35 },
+      "delay": { "fx_type": 0, "enabled": false, "time": 38, "repeat": 28, "level": 25 },
+      "reverb": { "fx_type": 0, "enabled": true, "decay": 45, "level": 30 },
+      "inactiveEffects": {}
+    },
+    {
+      "channel": 4,
+      "product_id": "mighty_plug_air",
+      "version": 1,
+      "name": "Bass Flutter Fixture",
+      "uuid": "33333333-3333-4333-8333-333333333333",
+      "category": "Bass",
+      "gate": { "fx_type": 0, "enabled": true, "threshold": 30, "decay": 35 },
+      "efx": { "fx_type": 2, "enabled": false, "gain": 40, "tone": 50, "level": 45 },
+      "amp": { "fx_type": 9, "enabled": true, "gain": 50, "bass": 58, "middle": 52, "treble": 45, "master": 65 },
+      "cab": { "fx_type": 8, "enabled": true, "level": 68 },
+      "mod": { "fx_type": 1, "enabled": false, "rate": 35, "depth": 25 },
+      "delay": { "fx_type": 2, "enabled": false, "time": 30, "repeat": 20, "level": 18 },
+      "reverb": { "fx_type": 1, "enabled": true, "decay": 38, "level": 28 },
+      "inactiveEffects": {}
+    }
+  ]
+}

@@ -1,0 +1,1 @@
+{"protocolVersion":"1.0.0","kind":"response","timestamp":"2026-05-03T00:00:02.000Z","id":"scan-001","ok":false,"command":"scan.start","error":{"code":"BLE_POWERED_OFF","message":"Bluetooth must be powered on before scanning.","retryable":true,"details":{"state":"poweredOff"}}}

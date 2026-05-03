@@ -1,0 +1,21 @@
+{
+  "source": "lib/bluetooth/devices/communication/communication.dart#createSysExMessage",
+  "vendorID": 8721,
+  "productVID": 48,
+  "examples": [
+    {
+      "name": "device-specific-message-with-byte-payload",
+      "deviceMessageId": 11,
+      "sysExMsgId": 0,
+      "payload": [1],
+      "bytes": [128, 128, 240, 0, 17, 34, 48, 0, 0, 11, 1, 128, 247]
+    },
+    {
+      "name": "device-specific-message-with-list-payload",
+      "deviceMessageId": 15,
+      "sysExMsgId": 0,
+      "payload": [49, 0],
+      "bytes": [128, 128, 240, 0, 17, 34, 48, 0, 0, 15, 49, 0, 128, 247]
+    }
+  ]
+}

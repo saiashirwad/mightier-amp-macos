@@ -1,0 +1,1 @@
+{"protocolVersion":"1.0.0","kind":"response","timestamp":"2026-05-03T00:00:03.000Z","id":"scan-002","ok":false,"command":"scan.start","error":{"code":"BLE_UNAUTHORIZED","message":"Bluetooth permission is denied for Mightier Amp.","retryable":false,"details":{"state":"unauthorized","permission":"CoreBluetooth"}}}

@@ -1,0 +1,26 @@
+{
+  "source": "Tests/MightierQRTests/MightierQRTests.swift#imageImportUsesVisionToDecodeGeneratedQRCode and #noQRAndMultipleQRAmbiguityAreRejected",
+  "cases": [
+    {
+      "name": "valid-generated-qr",
+      "kind": "qr-string-render-source",
+      "qr": "nux://MightyAmp:CwIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+      "expected": "decode-one-preset"
+    },
+    {
+      "name": "blank-image-no-qr",
+      "kind": "png",
+      "path": "blank-white-1x1.png",
+      "expected": "noQRCodeFound"
+    },
+    {
+      "name": "multiple-qr-ambiguity",
+      "kind": "composite-source",
+      "qrValues": [
+        "nux://MightyAmp:CwIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+        "nux://MightyAmp:BgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+      ],
+      "expected": "multipleQRCodesFound"
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+# Electron build output
+.webpack/
+out/
+
+# Dependencies
+node_modules/
+package-lock.json
+
+# Native modules / binaries
+*.node
+native_modules/
+
+# Test output
+test-results/
+playwright-report/
+playwright/.cache/
+coverage/
+
+# Logs
+*.log
+npm-debug.log*
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Environment
+.env
+.env.local
+
+# TypeScript build info
+*.tsbuildinfo

@@ -1,0 +1,15 @@
+{
+  "source": "Tests/MightierStorageTests/MightierStorageTests.swift#malformedDataIsRejected",
+  "type": "preset-single",
+  "data": {
+    "channel": 0,
+    "product_id": "mighty_plug_air",
+    "version": 1,
+    "name": "Missing Effects"
+  },
+  "expected": {
+    "loadableJson": true,
+    "parserOutcome": "reject",
+    "reason": "required slot objects are missing"
+  }
+}

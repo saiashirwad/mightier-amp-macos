@@ -119,3 +119,8 @@ Temporary Items
 # Project specific
 .sisyphus/boulder.json
 *.log
+
+# Electron
+electron/node_modules/
+electron/.webpack/
+electron/out/

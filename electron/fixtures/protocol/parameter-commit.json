@@ -1,0 +1,1 @@
+{"protocolVersion":"1.0.0","kind":"request","timestamp":"2026-05-03T00:00:05.000Z","id":"param-001","command":"parameter.commit","metadata":{"timeoutMs":750,"cancellationId":"cancel-param-001"},"payload":{"slot":2,"parameter":"gain","value":63}}

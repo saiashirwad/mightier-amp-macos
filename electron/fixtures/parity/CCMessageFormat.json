@@ -1,0 +1,18 @@
+{
+  "source": "lib/bluetooth/NuxDeviceControl.dart#createCCMessage",
+  "format": [128, 128, 176, "controlNumber", "value"],
+  "examples": [
+    {
+      "name": "channel-change-to-channel-0",
+      "controlNumber": 49,
+      "value": 0,
+      "bytes": [128, 128, 176, 49, 0]
+    },
+    {
+      "name": "gate-enable-on",
+      "controlNumber": 22,
+      "value": 127,
+      "bytes": [128, 128, 176, 22, 127]
+    }
+  ]
+}

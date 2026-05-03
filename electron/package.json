@@ -1,0 +1,58 @@
+{
+  "name": "mightier-amp-electron",
+  "version": "0.1.0",
+  "description": "Mightier Amp macOS Electron React rewrite",
+  "main": ".webpack/main",
+  "private": true,
+  "packageManager": "npm@11.12.1",
+  "productName": "Mightier Amp",
+  "scripts": {
+    "start": "electron-forge start",
+    "test": "node tests/run-vitest.cjs",
+    "test:unit": "vitest --run tests/unit",
+    "test:main": "vitest --run tests/unit/main",
+    "test:renderer": "vitest --run tests/unit/renderer",
+    "test:protocol": "vitest --run tests/unit/protocol",
+    "test:parity": "node tests/run-vitest.cjs tests/unit/parity",
+    "test:e2e": "playwright test",
+    "build": "npm_config_user_agent=npm/11.12.1 electron-forge package --platform=darwin --arch=arm64,x64",
+    "package:mac": "npm_config_user_agent=npm/11.12.1 electron-forge package --platform=darwin",
+    "test:hardware": "node tests/hardware/run-hardware-gate.cjs"
+  },
+  "config": {
+    "forge": "./forge.config.ts"
+  },
+  "dependencies": {
+    "@electron-forge/plugin-webpack": "^7.8.1",
+    "@testing-library/jest-dom": "^6.6.3",
+    "@testing-library/react": "^16.3.0",
+    "electron-squirrel-startup": "^1.0.1",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0"
+  },
+  "devDependencies": {
+    "@electron-forge/cli": "^7.8.1",
+    "@electron-forge/maker-dmg": "^7.8.1",
+    "@electron-forge/maker-zip": "^7.8.1",
+    "@playwright/test": "^1.52.0",
+    "@types/node": "^22.15.3",
+    "@types/react": "^19.1.2",
+    "@types/react-dom": "^19.1.2",
+    "@vercel/webpack-asset-relocator-loader": "^1.7.4",
+    "@vitejs/plugin-react": "^4.4.1",
+    "css-loader": "^7.1.2",
+    "electron": "^36.0.1",
+    "fork-ts-checker-webpack-plugin": "^9.1.0",
+    "html-webpack-plugin": "^5.6.3",
+    "jsdom": "^26.1.0",
+    "node-loader": "^2.1.0",
+    "playwright": "^1.52.0",
+    "style-loader": "^4.0.0",
+    "ts-loader": "^9.5.2",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.8.3",
+    "vitest": "^3.1.2",
+    "webpack": "^5.99.7",
+    "webpack-cli": "^6.0.1"
+  }
+}

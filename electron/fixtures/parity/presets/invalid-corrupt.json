@@ -1,0 +1,17 @@
+{
+  "source": "Tests/MightierStorageTests/MightierStorageTests.swift#corruptedJSONIsSkippedAndSurfacedAsRecoverableError",
+  "cases": [
+    {
+      "name": "invalid-preset",
+      "path": "invalid-preset.json",
+      "loadableJson": true,
+      "expected": "rejected-by-parser"
+    },
+    {
+      "name": "corrupt-preset",
+      "path": "corrupt-preset.json",
+      "loadableJson": false,
+      "expected": "skipped-by-loader"
+    }
+  ]
+}

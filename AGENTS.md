@@ -2,17 +2,17 @@
 
 please use the installed skills
 
-Native macOS application in Swift that controls NUX Mighty guitar amplifiers via Bluetooth LE MIDI. Replaces the existing Flutter-based Mightier Amp with a macOS-native experience, starting with the Mighty Air (BLE-only).
+macOS desktop application built with Electron + React + TypeScript that controls NUX Mighty guitar amplifiers via Bluetooth LE MIDI. Replaces the existing Flutter-based Mightier Amp with a macOS desktop experience, starting with the Mighty Air (BLE-only).
 
 ## Project Overview
 
 - **App Name**: Mightier Amp
 - **Bundle ID**: app.mighty.MightierAmp
 - **Minimum macOS**: 13 Ventura
-- **UI Framework**: SwiftUI + MVVM (with AppKit adapters for status item/file panels)
+- **UI Framework**: React + TypeScript (Electron renderer) with Electron main/preload for native integration
 - **BLE**: Direct CoreBluetooth (no CoreMIDI endpoint for v1)
-- **Dependencies**: Apple frameworks only (CoreBluetooth, CoreImage, AVFoundation)
-- **Architecture**: Swift package modules + Xcode app target
+- **Dependencies**: Electron + React + TypeScript; native BLE via Swift CoreBluetooth helper process
+- **Architecture**: Electron app + Swift BLE helper + TypeScript domain/storage/QR services
 
 ## Modules
 
@@ -20,7 +20,7 @@ Native macOS application in Swift that controls NUX Mighty guitar amplifiers via
 - `MightierBLE` - BLE scan/connect, CoreBluetooth abstractions
 - `MightierStorage` - Local preset storage, import/export JSON
 - `MightierQR` - QR code generation and scanning
-- `MightierAmp` - Xcode macOS SwiftUI app target
+- `MightierElectron` - Electron + React app target
 
 ## Reference Materials
 
@@ -33,12 +33,12 @@ Native macOS application in Swift that controls NUX Mighty guitar amplifiers via
 ## Quick Commands
 
 ```bash
-# Build
-swift build -Xswiftc -warnings-as-errors
+# Build Electron app
+npm --prefix electron run build
 
-# Test
-swift test -Xswiftc -warnings-as-errors
+# Test Electron app
+npm --prefix electron test
 
-# Xcode build
-xcodebuild -project MightierAmp.xcodeproj -scheme MightierAmp -configuration Debug SWIFT_TREAT_WARNINGS_AS_ERRORS=YES build
+# Package macOS app
+npm --prefix electron run package:mac
 ```

@@ -1,0 +1,1 @@
+{"protocolVersion":"1.0.0","kind":"response","timestamp":"2026-05-03T00:00:04.000Z","id":"param-queue-full","ok":false,"command":"parameter.commit","error":{"code":"MIDI_QUEUE_FULL","message":"MIDI write queue is full; parameter commit was not enqueued.","retryable":true,"details":{"pendingWriteCount":128,"maximumPendingWrites":128}}}

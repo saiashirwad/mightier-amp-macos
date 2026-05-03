@@ -1,0 +1,154 @@
+{
+  "source": "Tests/MightierStorageTests/MightierStorageTests.swift#importMultiplePresetsFromFlutterCompatibleJSON",
+  "type": "preset-multiple",
+  "data": [
+    {
+      "channel": 0,
+      "product_id": "mighty_plug_air",
+      "version": 1,
+      "name": "Duplicate Flutter Name",
+      "uuid": "66666666-6666-4666-8666-666666666661",
+      "category": "User",
+      "gate": {
+        "fx_type": 0,
+        "enabled": true,
+        "threshold": 35,
+        "decay": 42
+      },
+      "efx": {
+        "fx_type": 5,
+        "enabled": true,
+        "gain": 50,
+        "tone": 48,
+        "level": 52
+      },
+      "amp": {
+        "fx_type": 0,
+        "enabled": true,
+        "gain": 45,
+        "bass": 50,
+        "middle": 50,
+        "treble": 52,
+        "master": 60
+      },
+      "cab": {
+        "fx_type": 0,
+        "enabled": true,
+        "level": 70
+      },
+      "mod": {
+        "fx_type": 0,
+        "enabled": false,
+        "rate": 40,
+        "depth": 35
+      },
+      "delay": {
+        "fx_type": 0,
+        "enabled": false,
+        "time": 38,
+        "repeat": 28,
+        "level": 25
+      },
+      "reverb": {
+        "fx_type": 0,
+        "enabled": true,
+        "decay": 45,
+        "level": 30
+      },
+      "inactiveEffects": {
+        "efx": [
+          {
+            "fx_type": 0,
+            "gain": 50,
+            "tone": 50,
+            "level": 50
+          }
+        ],
+        "delay": [
+          {
+            "fx_type": 1,
+            "time": 45,
+            "repeat": 25,
+            "level": 30
+          }
+        ]
+      }
+    },
+    {
+      "channel": 0,
+      "product_id": "mighty_plug_air",
+      "version": 1,
+      "name": "Duplicate Flutter Name",
+      "uuid": "66666666-6666-4666-8666-666666666662",
+      "category": "Stage",
+      "gate": {
+        "fx_type": 0,
+        "enabled": true,
+        "threshold": 35,
+        "decay": 42
+      },
+      "efx": {
+        "fx_type": 5,
+        "enabled": true,
+        "gain": 50,
+        "tone": 48,
+        "level": 52
+      },
+      "amp": {
+        "fx_type": 0,
+        "enabled": true,
+        "gain": 45,
+        "bass": 50,
+        "middle": 50,
+        "treble": 52,
+        "master": 60
+      },
+      "cab": {
+        "fx_type": 0,
+        "enabled": true,
+        "level": 70
+      },
+      "mod": {
+        "fx_type": 0,
+        "enabled": false,
+        "rate": 40,
+        "depth": 35
+      },
+      "delay": {
+        "fx_type": 0,
+        "enabled": false,
+        "time": 38,
+        "repeat": 28,
+        "level": 25
+      },
+      "reverb": {
+        "fx_type": 0,
+        "enabled": true,
+        "decay": 45,
+        "level": 30
+      },
+      "inactiveEffects": {
+        "efx": [
+          {
+            "fx_type": 0,
+            "gain": 50,
+            "tone": 50,
+            "level": 50
+          }
+        ],
+        "delay": [
+          {
+            "fx_type": 1,
+            "time": 45,
+            "repeat": 25,
+            "level": 30
+          }
+        ]
+      }
+    }
+  ],
+  "expected": {
+    "loadableJson": true,
+    "parserOutcome": "accept-with-unique-display-name-on-insert"
+  }
+}
