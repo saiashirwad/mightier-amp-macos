@@ -1,0 +1,13 @@
+{
+  "source": "lib/bluetooth/devices/NuxFXID.dart#PlugAirFXID",
+  "slots": [
+    { "id": 0, "keyName": "gate", "name": "Gate", "switchable": true },
+    { "id": 1, "keyName": "efx", "name": "EFX", "switchable": true },
+    { "id": 2, "keyName": "amp", "name": "Amp", "switchable": false },
+    { "id": 3, "keyName": "cab", "name": "Cabinet", "switchable": false },
+    { "id": 4, "keyName": "mod", "name": "Modulation", "switchable": true },
+    { "id": 5, "keyName": "delay", "name": "Delay", "switchable": true },
+    { "id": 6, "keyName": "reverb", "name": "Reverb", "switchable": true }
+  ],
+  "excludedSlots": ["Compressor", "EQ"]
+}

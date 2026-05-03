@@ -1,0 +1,26 @@
+{
+  "source": "plugins/qr_utils-0.1.5/lib/qr_utils.dart and Preset#createNuxDataFromPreset",
+  "prefix": "nux://MightyAmp:",
+  "deviceIDs": {
+    "primary": 11,
+    "alternate": 6
+  },
+  "samples": [
+    {
+      "name": "mighty-air-primary-empty-payload",
+      "deviceID": 11,
+      "firmwareVersion": 2,
+      "payloadBytes": [11, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+      "base64": "CwIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+      "qr": "nux://MightyAmp:CwIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+    },
+    {
+      "name": "mighty-air-alt-empty-payload",
+      "deviceID": 6,
+      "firmwareVersion": 2,
+      "payloadBytes": [6, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+      "base64": "BgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+      "qr": "nux://MightyAmp:BgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+    }
+  ]
+}
