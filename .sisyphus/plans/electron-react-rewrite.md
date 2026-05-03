@@ -264,7 +264,7 @@ Wave 6: Final Verification Wave F1-F4.
 
   **Commit**: YES | Message: `feat(protocol): define helper ipc contract` | Files: `electron/src/shared/protocol/**`, `electron/native/MightierBLEHelper/**`
 
-- [ ] 4. Migrate parity fixtures and golden data
+- [x] 4. Migrate parity fixtures and golden data
 
   **What to do**: Copy or generate Electron parity fixtures under `electron/fixtures/parity/` from `Tests/Fixtures/FlutterCompatibility` and representative current storage/QR/preset behavior. Include BLE UUIDs, SysEx, CC format, Mighty Air slot IDs, QR prefix/base64, preset JSON, storage envelope, invalid/corrupt presets, unknown future fields, missing fields, duplicate names, unsupported amp/effect values, QR image import cases, and export round-trip samples. Add tests that prove fixture corpus is loadable by Electron test code and traceable to source Swift fixtures.
   **Must NOT do**: Do not rewrite fixture semantics or normalize away compatibility-sensitive casing/field names such as Flutter envelope keys.
@@ -304,7 +304,7 @@ Wave 6: Final Verification Wave F1-F4.
 
   **Commit**: YES | Message: `test(electron): migrate parity fixtures` | Files: `electron/fixtures/parity/**`, `electron/tests/**`
 
-- [ ] 5. Build and test the Swift BLE helper core
+- [x] 5. Build and test the Swift BLE helper core
 
   **What to do**: Add Swift helper package at `electron/native/MightierBLEHelper/` that wraps the current CoreBluetooth BLE/MIDI behavior behind the task-3 protocol. Preserve fakeable seams equivalent to `CentralManaging`, `PeripheralRepresenting`, `ServiceRepresenting`, `CharacteristicRepresenting`, and `BLEScheduler`. Implement scan by BLE MIDI service UUID, connect/discover/notify state machine, MIDI characteristic write routing, 10ms write queue spacing, device detection, firmware/preset request parsing, disconnect, helper shutdown, and stdout/stderr separation.
   **Must NOT do**: Do not import Electron/Node in Swift helper. Do not write logs to stdout. Do not require real hardware for unit tests.
@@ -346,7 +346,7 @@ Wave 6: Final Verification Wave F1-F4.
 
   **Commit**: YES | Message: `feat(helper): implement ble midi core` | Files: `electron/native/MightierBLEHelper/**`
 
-- [ ] 6. Implement Electron main helper supervisor and preload API
+- [x] 6. Implement Electron main helper supervisor and preload API
 
   **What to do**: Implement `electron/src/main/helperSupervisor.ts`, `electron/src/main/ipcHandlers.ts`, `electron/src/preload/index.ts`, and shared API types. Main process launches helper, validates protocol messages, handles request IDs/timeouts/cancellation, restarts helper after crash with bounded retries, maps helper errors to typed app errors, and owns BLE state. Preload exposes only capability methods/events like `window.mightier.scan.start()`, `scan.stop()`, `connect(deviceId)`, `disconnect()`, `parameters.commit(slotId, parameterId, value)`, `presets.*`, `qr.*`, and typed subscriptions. Add runtime validation on helper→main and renderer→main boundaries.
   **Must NOT do**: Do not expose raw `ipcRenderer`, raw helper messages, Node APIs, filesystem APIs, or process spawning to React.
@@ -387,7 +387,7 @@ Wave 6: Final Verification Wave F1-F4.
 
   **Commit**: YES | Message: `feat(electron): add helper supervisor and preload api` | Files: `electron/src/main/**`, `electron/src/preload/**`, `electron/src/shared/**`, `electron/tests/**`
 
-- [ ] 7. Port core Mighty Air domain, MIDI, and preset protocol logic to TypeScript
+- [x] 7. Port core Mighty Air domain, MIDI, and preset protocol logic to TypeScript
 
   **What to do**: Implement TypeScript modules under `electron/src/shared/domain/` and `electron/src/shared/midi/` for device profiles, identities, effect slots/definitions/parameters, preset envelopes, CC/SysEx/BLE MIDI packet formatting, binary preset parser/encoder, channel commands, save confirmation commands, preset chunk assembler, and QR prefix constants. Preserve Mighty Air constants and Flutter-compatible semantics. Tests must be fixture-first and compare against current Swift fixture expectations.
   **Must NOT do**: Do not bury protocol/domain logic inside React components. Do not change slot ordering, CC values, SysEx framing, or envelope casing.
@@ -429,7 +429,7 @@ Wave 6: Final Verification Wave F1-F4.
 
   **Commit**: YES | Message: `feat(core): port mighty air domain and midi protocol` | Files: `electron/src/shared/domain/**`, `electron/src/shared/midi/**`, `electron/tests/**`
 
-- [ ] 8. Port storage, import/export, and QR behavior to Electron services
+- [x] 8. Port storage, import/export, and QR behavior to Electron services
 
   **What to do**: Implement services under `electron/src/main/storage/`, `electron/src/shared/storage/`, `electron/src/shared/qr/`, and preload-safe APIs. Preserve Application Support semantics with Electron `app.getPath('userData')` mapped to an app-specific `presets` directory; document coexistence with current Swift Application Support data. Implement local save/load/delete/search, import preview/import for single/multiple/Flutter library envelope, export single/multiple Flutter wrapper JSON, QR binary/base64 generation/decode, image import validation path, unknown-field preservation, corruption skipping, duplicate-name behavior, and user-selected file dialogs via main process only.
   **Must NOT do**: Do not let React access filesystem directly. Do not silently migrate/delete current Swift preset files. Do not alter Flutter-compatible wrapper keys.
@@ -471,7 +471,7 @@ Wave 6: Final Verification Wave F1-F4.
 
   **Commit**: YES | Message: `feat(electron): port storage and qr services` | Files: `electron/src/main/storage/**`, `electron/src/shared/storage/**`, `electron/src/shared/qr/**`, `electron/tests/**`
 
-- [ ] 9. Implement React app shell and state model
+- [x] 9. Implement React app shell and state model
 
   **What to do**: Implement the renderer shell under `electron/src/renderer/` with React + TypeScript. Mirror current `NavigationSplitView` structure: sidebar for connection/device/local presets and detail area for connected editor/empty states. Create renderer state stores/hooks that subscribe to preload bridge events but do not own authoritative BLE state. Include app-level error/status surfaces, menu-triggered actions routed through preload, and accessibility labels/test IDs for all major controls.
   **Must NOT do**: Do not introduce visual redesign, new navigation, remote content, renderer filesystem access, or renderer BLE state authority.
@@ -511,7 +511,7 @@ Wave 6: Final Verification Wave F1-F4.
 
   **Commit**: YES | Message: `feat(renderer): add parity app shell` | Files: `electron/src/renderer/**`, `electron/tests/e2e/**`
 
-- [ ] 10. Implement connection, channel, effects chain, and parameter editor UI
+- [x] 10. Implement connection, channel, effects chain, and parameter editor UI
 
   **What to do**: Implement React components matching current connection and editor workflows: connection status banner, scan/stop/disconnect buttons, device list with RSSI/connect actions, connected detail, channel selector A/B/C/D, 7-slot effects chain, effect enable/type switching where current Swift supports it, parameter sliders with drag-end commit, and save confirmation. Use domain types from task 7 and bridge APIs from task 6. Parameter commits must call the typed preload API and produce helper `parameter.commit` messages through main.
   **Must NOT do**: Do not repeat the Swift composition gap where editor commits are disconnected from MIDI. Do not send raw MIDI bytes directly from React.
@@ -554,7 +554,7 @@ Wave 6: Final Verification Wave F1-F4.
 
   **Commit**: YES | Message: `feat(renderer): implement connection and editor parity` | Files: `electron/src/renderer/**`, `electron/tests/**`
 
-- [ ] 11. Implement preset sidebar, library, import, and export UI
+- [x] 11. Implement preset sidebar, library, import, and export UI
 
   **What to do**: Implement React preset library workflows matching current sidebar: local preset list, search/filter, save current preset, delete preset with confirmation if needed, import preview sheet, import single/multiple/Flutter library envelope, export single/multiple via main-process dialogs, status/error messages, active preset selection, and empty states. Use storage APIs from task 8 and domain types from task 7.
   **Must NOT do**: Do not access filesystem from renderer. Do not silently overwrite/delete presets without the current Swift-equivalent confirmation/error behavior.
@@ -595,7 +595,7 @@ Wave 6: Final Verification Wave F1-F4.
 
   **Commit**: YES | Message: `feat(renderer): implement preset library parity` | Files: `electron/src/renderer/**`, `electron/tests/**`
 
-- [ ] 12. Implement QR share, scan, and image import UI
+- [x] 12. Implement QR share, scan, and image import UI
 
   **What to do**: Implement QR workflows matching current Swift UI: QR share sheet for selected/current preset, QR scan sheet, camera permission/error states, image import fallback, QR validation errors, and imported preset preview handoff to storage flow. Use `qrcode` for QR generation and `jsqr` for QR decode/image scanning; failing parity fixtures are blockers, not permission to switch libraries without updating this plan. Camera scanning uses renderer `navigator.mediaDevices.getUserMedia` gated by Electron main `session.setPermissionRequestHandler`; file image import uses main-process file dialog and shared QR decoder.
   **Must NOT do**: Do not treat QR as optional; strict parity requires QR generate/decode/image import coverage. Do not bypass validation before import.

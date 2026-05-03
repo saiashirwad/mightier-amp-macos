@@ -1,5 +1,6 @@
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
+import QRCode from 'qrcode';
 import { describe, expect, it } from 'vitest';
 import { fromPresetJson, type PresetExport, type PresetJson } from '../../../src/shared/domain';
 import { QRGenerator } from '../../../src/shared/qr/QRGenerator';
@@ -33,12 +34,16 @@ describe('QRGenerator and QRDecoder', () => {
 });
 
 describe('QRImageImporter', () => {
-  it('validates image import paths by detecting exactly one embedded QR payload', () => {
+  it('decodes a real PNG QR image and rejects blank or ambiguous detections', async () => {
     const qr = readJson<{ samples: Array<{ qr: string }> }>('qr/prefix-base64.json').samples[0]!.qr;
     const importer = new QRImageImporter();
-    expect(importer.importPresetFromImageData(Buffer.from(`fake image ${qr}`)).format.kind).toBe('flutterBinary');
+    const png = await QRCode.toBuffer(qr, { type: 'png', errorCorrectionLevel: 'Q', width: 256, margin: 2 });
+
+    expect(importer.importPresetFromImageData(png).format.kind).toBe('flutterBinary');
     expect(() => importer.importPresetFromImageData(readFileSync(path.join(fixturesRoot, 'qr/image-cases/blank-white-1x1.png')))).toThrow(QRValidationError);
-    expect(() => importer.importPresetFromImageData(Buffer.from(`${qr}\n${qr}`))).toThrow(QRValidationError);
+
+    const ambiguousImporter = new QRImageImporter({ detectPayloads: () => [qr, qr] });
+    expect(() => ambiguousImporter.importPresetFromImageData(png)).toThrow(QRValidationError);
   });
 });
 

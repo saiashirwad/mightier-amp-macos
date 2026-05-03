@@ -41,6 +41,12 @@ export function isAllowedNavigation(targetUrl: string): boolean {
 }
 
 export function registerSecurityHeaders(): void {
+  session.defaultSession.setPermissionRequestHandler((webContents, permission, callback) => {
+    const isCamera = permission === 'media';
+    const isRenderer = webContents.getURL().startsWith('file://') || webContents.getURL().startsWith('http://localhost');
+    callback(isCamera && isRenderer);
+  });
+
   session.defaultSession.webRequest.onHeadersReceived((details, callback) => {
     callback({
       responseHeaders: {

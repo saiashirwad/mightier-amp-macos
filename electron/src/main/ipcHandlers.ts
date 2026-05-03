@@ -10,7 +10,7 @@ import { QRDecoder } from '../shared/qr/QRDecoder';
 import { QRImageImporter } from '../shared/qr/QRImageImporter';
 import type { Preset } from '../shared/domain/preset';
 import { validatePreset } from '../shared/domain/preset';
-import { PresetStorageService } from './storage/PresetStorageService';
+import { assertPresetStorageID, PresetStorageService } from './storage/PresetStorageService';
 import { PresetImportService } from './storage/PresetImportService';
 import { PresetExportService } from './storage/PresetExportService';
 import type { PresetImportPreview } from '../shared/storage/types';
@@ -49,18 +49,18 @@ export function registerIpcHandlers({ supervisor, createAppInfo, storageService 
     return (await qrImageImporter.importPresetFromFile(result.filePaths[0])).preset;
   });
   ipcMain.handle(ipcChannels.storageList, async () => (await storageService.loadPresets()).presets);
-  ipcMain.handle(ipcChannels.storageSave, (_event: IpcMainInvokeEvent, preset: unknown, id: unknown) => storageService.savePreset(assertPreset(preset), typeof id === 'string' ? id : undefined));
+  ipcMain.handle(ipcChannels.storageSave, (_event: IpcMainInvokeEvent, preset: unknown, id: unknown) => storageService.savePreset(assertPreset(preset), typeof id === 'string' ? assertPresetStorageID(id) : undefined));
   ipcMain.handle(ipcChannels.storageDelete, async (_event: IpcMainInvokeEvent, id: unknown) => {
     if (typeof id !== 'string' || id.length === 0) throw mapProtocolError('PROTOCOL_MALFORMED_JSON');
-    await storageService.deletePreset(id);
+    await storageService.deletePreset(assertPresetStorageID(id));
   });
   ipcMain.handle(ipcChannels.storageSearch, (_event: IpcMainInvokeEvent, query: unknown) => storageService.searchPresets(typeof query === 'string' ? query : ''));
   ipcMain.handle(ipcChannels.storagePreviewImport, () => importService.previewImportFromDialog());
-  ipcMain.handle(ipcChannels.storageImportPreview, (_event: IpcMainInvokeEvent, preview: unknown) => importService.insert(assertImportPreview(preview), storageService));
+  ipcMain.handle(ipcChannels.storageImportPreview, (_event: IpcMainInvokeEvent, preview: unknown) => importService.insert(importService.validatePreview(assertImportPreview(preview)), storageService));
   ipcMain.handle(ipcChannels.storageExportPresets, async (_event: IpcMainInvokeEvent, ids: unknown) => {
     if (!Array.isArray(ids) || !ids.every((id) => typeof id === 'string')) throw mapProtocolError('PROTOCOL_MALFORMED_JSON');
     const presets = (await storageService.loadPresets()).presets.filter((stored) => ids.includes(stored.id)).map((stored) => stored.preset);
-    return exportService.saveFlutterLibraryWithDialog(presets);
+    return exportService.savePresetWrappersWithDialog(presets);
   });
 
   supervisor.on('event', (envelope) => {

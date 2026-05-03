@@ -53,3 +53,19 @@
 - Duplicate imported preset names preserve `preset.name` for Flutter parity while local storage disambiguates `displayName` as `Name`, `Name (2)`, etc.
 - QR binary parity uses the `nux://MightyAmp:` prefix with a 42-byte Flutter frame: 2-byte device/firmware header plus a 40-byte preset body. The existing Electron MIDI parser consumes the first 34 preset bytes, so QR generation pads the frame and QR decoding trims to parser length.
 - Renderer storage/QR access stays preload-safe: filesystem reads/writes and open/save/image dialogs are only in main-process IPC handlers and storage services.
+- Storage IDs crossing IPC must be UUID-only and defensively resolved under the presets directory before write/delete; path-like IDs such as `../outside` are rejected before filesystem access.
+- Renderer-returned import previews are untrusted. Revalidate format, preset count, product ID, and preset structure immediately before insertion, even if the preview originally came from a main-process dialog.
+- QR image import should decode actual PNG/JPEG pixels in main/shared QR code, not scan image bytes for embedded text. `jsqr` with PNG/JPEG decoding covers the current Electron test path and keeps image import behavior honest.
+
+## Presets Library Implementation
+- Successfully implemented the PresetSidebar components using existing `window.mightier.storage` API methods.
+- Using `PresetImportPreview` type for the intermediate import state.
+- Components were kept minimal and modular following the React patterns established in `ConnectionStatus.tsx` and `EffectsChain.tsx`.
+- Modals/sheets render nicely above the workspace.
+- Translated Swift PresetSidebar components into React with equivalent UI interactions and state hooks. Preserved standard data-testid strings. Kept Electron IPC architecture in mind for mocked file dialog flows.
+
+### QR Workflow Implementation
+- Used `qrcode` and `jsqr` successfully.
+- Web API `navigator.mediaDevices.getUserMedia` requires `session.defaultSession.setPermissionRequestHandler` in Electron's main process to auto-allow camera access for the renderer.
+- Vitest string filters match literally, so `renderer.qr` won't match `renderer/qr`.
+- Redefining `window.mightier` in JSDOM tests requires `Object.defineProperty(window, 'mightier', { configurable: true, ... })` since the setup script freezes it.

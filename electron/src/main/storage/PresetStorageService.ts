@@ -12,7 +12,7 @@ import {
   type StoredPreset
 } from '../../shared/storage/types';
 
-const uuidPattern = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
+export const presetStorageIDPattern = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 const envelopeKnownKeys = new Set(['schemaVersion', 'id', 'displayName', 'category', 'createdAt', 'updatedAt', 'preset']);
 
 export class PresetStorageService {
@@ -34,7 +34,7 @@ export class PresetStorageService {
     const errors: PresetLoadError[] = [];
     for (const fileName of entries) {
       const id = path.basename(fileName, '.json');
-      if (!uuidPattern.test(id)) {
+      if (!presetStorageIDPattern.test(id)) {
         errors.push({ kind: 'invalidFileName', fileName, reason: `Skipped preset with non-UUID filename ${fileName}` });
         continue;
       }
@@ -53,7 +53,7 @@ export class PresetStorageService {
   async savePreset(preset: Preset, id?: string): Promise<StoredPreset> {
     validatePreset(preset);
     const now = new Date().toISOString();
-    const resolvedID = id ?? (isUUID(preset.uuid) ? preset.uuid : randomUUID());
+    const resolvedID = id === undefined ? (isUUID(preset.uuid) ? preset.uuid : randomUUID()) : assertPresetStorageID(id);
     const loaded = await this.loadPresets();
     const existing = loaded.presets.find((stored) => stored.id === resolvedID);
     const displayName = uniqueDisplayName(sanitizeDisplayName(preset.name), loaded.presets.filter((stored) => stored.id !== resolvedID).map((stored) => stored.displayName));
@@ -81,7 +81,7 @@ export class PresetStorageService {
   }
 
   async deletePreset(id: string): Promise<void> {
-    await rm(this.filePathFor(id), { force: true });
+    await rm(this.filePathFor(assertPresetStorageID(id)), { force: true });
   }
 
   async searchPresets(query: string): Promise<StoredPreset[]> {
@@ -92,7 +92,14 @@ export class PresetStorageService {
   }
 
   filePathFor(id: string): string {
-    return path.join(this.presetsDir, `${id}.json`);
+    const safeID = assertPresetStorageID(id);
+    const resolvedDirectory = path.resolve(this.presetsDir);
+    const resolvedPath = path.resolve(resolvedDirectory, `${safeID}.json`);
+    const relative = path.relative(resolvedDirectory, resolvedPath);
+    if (relative.startsWith('..') || path.isAbsolute(relative)) {
+      throw new Error(`Preset file path escaped presets directory for ${safeID}`);
+    }
+    return resolvedPath;
   }
 
   private storedPresetFromEnvelope(envelope: PresetStorageEnvelopeJson, fallbackID: string): StoredPreset {
@@ -141,7 +148,12 @@ function uniqueDisplayName(baseName: string, existingNames: readonly string[]): 
 }
 
 function isUUID(value: string | undefined): value is string {
-  return value !== undefined && uuidPattern.test(value);
+  return value !== undefined && presetStorageIDPattern.test(value);
+}
+
+export function assertPresetStorageID(id: string): string {
+  if (!presetStorageIDPattern.test(id)) throw new Error(`Invalid preset storage ID ${id}`);
+  return id;
 }
 
 function withoutUndefined<T extends Record<string, unknown>>(value: T): T {

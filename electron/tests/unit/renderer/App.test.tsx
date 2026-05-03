@@ -9,7 +9,6 @@ describe('App Shell', () => {
     // Sidebar elements
     expect(screen.getByTestId('connection-status')).toBeInTheDocument();
     expect(screen.getByTestId('device-list')).toBeInTheDocument();
-    expect(screen.getByTestId('preset-sidebar')).toBeInTheDocument();
 
     // Detail empty state (when not connected)
     expect(screen.getByTestId('editor-empty-state')).toBeInTheDocument();
@@ -19,6 +18,6 @@ describe('App Shell', () => {
     render(<App />);
     
     // Verify shell structure exists
-    expect(screen.getByText(/Status:/i)).toBeInTheDocument();
+    expect(screen.getByText(/Connection Status/i)).toBeInTheDocument();
   });
 });

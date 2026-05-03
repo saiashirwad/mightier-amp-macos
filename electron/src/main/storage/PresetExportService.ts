@@ -22,4 +22,12 @@ export class PresetExportService {
     await writeFile(result.filePath, `${JSON.stringify(this.exportFlutterLibrary(presets), null, 2)}\n`, 'utf8');
     return result.filePath;
   }
+
+  async savePresetWrappersWithDialog(presets: readonly Preset[]): Promise<string | undefined> {
+    const result = await dialog.showSaveDialog({ filters: [{ name: 'JSON', extensions: ['json'] }] });
+    if (result.canceled || result.filePath === undefined) return undefined;
+    const wrapper = presets.length === 1 ? this.exportSinglePreset(presets[0]!) : this.exportMultiplePresets(presets);
+    await writeFile(result.filePath, `${JSON.stringify(wrapper, null, 2)}\n`, 'utf8');
+    return result.filePath;
+  }
 }

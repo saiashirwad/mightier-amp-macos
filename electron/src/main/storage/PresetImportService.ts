@@ -41,9 +41,16 @@ export class PresetImportService {
   }
 
   async insert(preview: PresetImportPreview, storageService: PresetStorageService): Promise<PresetImportResult> {
+    const validatedPreview = this.validatePreview(preview);
     const imported = [];
-    for (const preset of preview.presets) imported.push(await storageService.savePreset(preset));
+    for (const preset of validatedPreview.presets) imported.push(await storageService.savePreset(preset));
     return { imported };
+  }
+
+  validatePreview(preview: PresetImportPreview): PresetImportPreview {
+    if (!['single', 'multiple', 'localLibraryEnvelope'].includes(preview.format)) throw new PresetImportError('unsupportedFormat', 'Unknown preview format.');
+    if (!Array.isArray(preview.presets)) throw new PresetImportError('missingData', 'Preview presets must be an array.');
+    return this.makePreview(preview.format, preview.presets);
   }
 
   private previewWrapper(root: Record<string, unknown>): PresetImportPreview {

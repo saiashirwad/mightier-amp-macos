@@ -1,4 +1,5 @@
 import { mkdtemp, readFile, writeFile } from 'node:fs/promises';
+import { existsSync } from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
@@ -47,6 +48,16 @@ describe('PresetStorageService', () => {
     const rewritten = JSON.parse(await readFile(service.filePathFor(id), 'utf8')) as Record<string, unknown>;
     expect(rewritten.futureField).toEqual({ nested: true });
   });
+
+  it('rejects non-UUID storage IDs before writing or deleting paths', async () => {
+    const userDataPath = await mkdtemp(path.join(os.tmpdir(), 'mightier-storage-'));
+    const service = new PresetStorageService({ userDataPath });
+    const preset = fixturePreset('presets/single-valid.json');
+
+    await expect(service.savePreset(preset, '../outside')).rejects.toThrow('Invalid preset storage ID');
+    await expect(service.deletePreset('../outside')).rejects.toThrow('Invalid preset storage ID');
+    expect(existsSync(path.join(userDataPath, 'outside.json'))).toBe(false);
+  });
 });
 
 describe('PresetImportService and PresetExportService', () => {
@@ -66,6 +77,16 @@ describe('PresetImportService and PresetExportService', () => {
     const result = await importer.insert(preview, service);
     expect(result.imported.map((stored) => stored.preset.name)).toEqual(['Duplicate Flutter Name', 'Duplicate Flutter Name']);
     expect(result.imported.map((stored) => stored.displayName)).toEqual(['Duplicate Flutter Name', 'Duplicate Flutter Name (2)']);
+  });
+
+  it('revalidates renderer-provided previews before import', async () => {
+    const importer = new PresetImportService();
+    const service = new PresetStorageService({ userDataPath: await mkdtemp(path.join(os.tmpdir(), 'mightier-storage-')) });
+    const preview = importer.previewImport(await readFileFixture('presets/single-valid.json'));
+    const tooManyPresets = Array.from({ length: 257 }, () => preview.presets[0]!);
+
+    await expect(importer.insert({ ...preview, presets: tooManyPresets }, service)).rejects.toThrow('too many presets');
+    expect((await service.loadPresets()).presets).toHaveLength(0);
   });
 
   it('exports Flutter wrappers and versioned library JSON', () => {
